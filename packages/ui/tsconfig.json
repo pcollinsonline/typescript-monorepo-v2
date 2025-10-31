@@ -1,10 +1,17 @@
 {
   "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true
+  },
   "includes": [
     "tailwind.config.js",
     "postcss.config.cjs",
     "vite.config.ts",
-    "svelte.config.js",
-    "eslint.config.mts"
+    "svelte.config.js"
+  ],
+  "references": [
+    {
+      "path": "../models/tsconfig.build.json"
+    }
   ]
 }

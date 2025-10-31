@@ -4,18 +4,22 @@ import eslint from '@eslint/js'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
+	{
+		// Ignores the 'dist' directory and its contents
+		ignores: ["**/dist/**"],
+	},
 	eslint.configs.recommended,
 	tseslint.configs.strictTypeChecked,
 	{
 		languageOptions: {
 			parserOptions: {
 				projectService: true,
-				tsconfigRootDir: __dirname,
+				tsconfigRootDir: process.cwd(),
 			},
 		},
 	},
 	{
-		files: ['src/**/*.ts', 'tests/**/*.ts'],
+		files: ['packages/**/src/**/*.ts', 'packages/**/tests/**/*.ts'],
 		rules: {
 			'@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
 			'@typescript-eslint/restrict-template-expressions': [
