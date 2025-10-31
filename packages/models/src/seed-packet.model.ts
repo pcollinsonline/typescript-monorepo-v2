@@ -12,6 +12,9 @@
  * - Hardiness Zone: Geographic regions based on average minimum winter temperatures
  */
 
+/**
+ * @public
+ */
 export type DateTime = string // ISO 8601
 
 // ============================================================================
@@ -32,6 +35,9 @@ enum TemperatureUnit {
 
 type RawDistanceUnit = 'inches' | 'feet' | 'yards' | 'meters' | 'centimeters'
 
+/**
+ * @beta
+ * */
 export interface Distance {
 	value: number
 	unit: RawDistanceUnit
@@ -324,7 +330,7 @@ enum DrainagePreference {
 
 /**
  * Soil acidity/alkalinity affects nutrient availability to plants
- * pH scale: 0-14, where 7 is neutral, <7 is acidic, >7 is alkaline
+ * pH scale: 0-14, where 7 is neutral, greater than 7 is acidic, less than 7 is alkaline
  */
 enum PhPreference {
 	acidic = 'acidic', // pH 5.5-6.5 (blueberries, azaleas)
@@ -466,6 +472,10 @@ interface USDAHardinessZoneRange {
 	min: USDAHardinessZone
 	max: USDAHardinessZone
 }
+
+/**
+ * @public
+ */
 export interface USDAHardinessZoneRangeMap {
 	oneSeason?: USDAHardinessZone | USDAHardinessZoneRange // Annual plants, or range where perennial plants will be ok for only one season
 	multiSeason?: USDAHardinessZone | USDAHardinessZoneRange // Range where perennial plants will be ok for multiple seasons
@@ -581,6 +591,7 @@ interface CompanionPlanting {
 
 /**
  * Information specific to seed packets (not live plants)
+ * @public
  */
 export interface SeedPacketInfo {
 	seedCount?: number // Number of seeds in packet
@@ -695,6 +706,7 @@ interface SeedPacketPresentation {
  *
  * Not all fields will be available for every plant - optional sections
  * allow for incomplete data while still being useful for garden planning.
+ * @public
  */
 export interface SeedPacketModel {
 	// ========================================================================

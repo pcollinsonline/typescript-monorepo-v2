@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 export default tseslint.config(
 	{
 		// Ignores the 'dist' directory and its contents
-		ignores: ["**/dist/**"],
+		ignores: ["**/dist/**/*", "**/assets/**/*"],
 	},
 	eslint.configs.recommended,
 	tseslint.configs.strictTypeChecked,
