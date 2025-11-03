@@ -1,5 +1,5 @@
 # TypeScript Monorepos Course
-<!-- testing commit again -->
+<!-- testing commit boo -->
 This repository contains the code and exercises for the TypeScript Monorepos course. The project is a seed catalog application built with Svelte, TypeScript, and Express.
 
 ## Prerequisites
